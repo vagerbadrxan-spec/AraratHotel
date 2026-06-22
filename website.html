@@ -1,0 +1,613 @@
+Forth template
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">Hotel Ararat | Budget Accommodation</title>
+    
+    <!-- Google Fonts for English, Arabic, and Kurdish -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+
+        /* --- ARABIC ONLY FONT OVERRIDES --- */
+        html[lang="ar"] * {
+            font-family: 'Cairo', sans-serif;
+        }
+        html[lang="ar"] h1, 
+        html[lang="ar"] h2, 
+        html[lang="ar"] h3,
+        html[lang="ar"] .logo {
+            font-family: 'Amiri', serif;
+            font-weight: 700;
+        }
+
+        /* --- KURDISH ONLY FONT OVERRIDES (ALL TITLES & BODY) --- */
+        html[lang="ku"] * {
+            font-family: 'Noto Naskh Arabic', serif !important;
+            line-height: 1.8 !important; /* Kurdish characters look better with slightly more spacing */
+        }
+        html[lang="ku"] h1, 
+        html[lang="ku"] h2, 
+        html[lang="ku"] h3,
+        html[lang="ku"] .logo,
+        html[lang="ku"] strong {
+            font-weight: 700 !important;
+        }
+
+        /* Language Top Bar */
+        .lang-bar {
+            background-color: #1a252f;
+            padding: 8px 2rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            border-bottom: 1px solid #34495e;
+        }
+
+        /* Adjust top bar layout when RTL is active */
+        html[dir="rtl"] .lang-bar {
+            justify-content: flex-start;
+        }
+
+        .lang-btn {
+            color: #bdc3c7;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border: 1px solid #4f5d73;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            background: none;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            color: #1abc9c;
+            border-color: #1abc9c;
+            background-color: rgba(26, 188, 156, 0.1);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+            margin-right: 0;
+        }
+
+        /* Flip navigation margins for Right-to-Left alignment */
+        html[dir="rtl"] nav ul li {
+            margin-right: 20px;
+            margin-left: 0;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #1abc9c;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('frontView.JPG') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        /* Adjust hero font size for elegant RTL headers */
+        html[dir="rtl"] .hero h1 {
+            font-size: 3.2rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: #e74c3c;
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* Core Values / About */
+        .promises {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            padding: 40px 20px;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .promise-card {
+            flex: 1;
+            min-width: 250px;
+            margin: 15px;
+            padding: 20px;
+        }
+
+        .promise-card h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        /* Rooms & Rates Table */
+        .pricing-section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* Flip text alignment inside table columns when in RTL mode */
+        html[dir="rtl"] th, 
+        html[dir="rtl"] td {
+            text-align: right;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        /* Staff Section */
+        .staff-section {
+            background-color: #fff;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .staff-section h2 {
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+
+        .staff-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .staff-card {
+            background: #f9f9f9;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            width: 280px;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .staff-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .staff-card h3 {
+            margin: 15px 0 5px 0;
+            color: #2c3e50;
+        }
+
+        .staff-card p {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-info {
+            font-size: 0.85rem;
+            color: #bdc3c7;
+            margin-bottom: 8px;
+        }
+
+        /* Styled Location Link - Fixed Blue Text Override */
+        .location-link, 
+        .location-link:visited {
+            display: inline-block;
+            color: #1abc9c;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            padding: 5px 12px;
+            border: 1px solid #1abc9c;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .location-link:hover {
+            background-color: #1abc9c;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Selection Top Bar -->
+    <div class="lang-bar">
+        <button class="lang-btn" onclick="changeLanguage('en')">English</button>
+        <button class="lang-btn" onclick="changeLanguage('ku')">Kurdî (Badînî)</button>
+        <button class="lang-btn" onclick="changeLanguage('ar')">العربية</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">HOTEL ARARAT</div>
+        <ul>
+            <li><a href="#about" data-i18n="nav_offer">What We Offer</a></li>
+            <li><a href="#rates" data-i18n="nav_rates">Rooms & Rates</a></li>
+            <li><a href="#staff" data-i18n="nav_staff">Our Staff</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1 data-i18n="hero_title">No Frills. Just Savings.</h1>
+        <p data-i18n="hero_desc">At Hotel Ararat, we skip the expensive luxury to give you exactly what you need: a clean bed, hot water, and a safe place to sleep at an unbeatable price.</p>
+        <a href="#contact" class="btn" data-i18n="hero_btn">CALL FOR BOOKING</a>
+    </header>
+
+    <!-- Our 1-Star Promises -->
+    <section id="about" class="promises">
+        <div class="promise-card">
+            <h3 data-i18n="promise1_title">🧼 Sparkly Clean</h3>
+            <p data-i18n="promise1_desc">We might not have a spa, but our sheets are crisp, our floors are scrubbed, and hygiene is our top priority.</p>
+        </div>
+        <div class="promise-card">
+            <h3 data-i18n="promise2_title">☕ Free Morning Coffee</h3>
+            <p data-i18n="promise2_desc">Start your day right. Freshly brewed black coffee is available in the lobby every morning from 6 AM to 10 AM.</p>
+        </div>
+        <div class="promise-card">
+            <h3 data-i18n="promise3_title">🌐 Free Wi-Fi</h3>
+            <p data-i18n="promise3_desc">Stay connected. We provide high-speed internet access throughout the building entirely for free.</p>
+        </div>
+    </section>
+
+    <!-- Rooms & Rates -->
+    <section id="rates" class="pricing-section">
+        <h2 data-i18n="rates_title">Simple Rooms, Transparent Rates</h2>
+        <a href="RoomsAndRates.html" class="simple-btn">Go to Rooms & Rates</a>
+        <style>
+            .simple-btn {
+    display: inline-block;
+    background-color: #1abc9c; /* Clean teal color */
+    color: white;             /* Text color */
+    padding: 12px 24px;       /* Top/Bottom and Left/Right spacing */
+    text-decoration: none;    /* Removes the underline */
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 5px;       /* Rounds the corners */
+    transition: background 0.2s ease;
+}
+
+/* Change color slightly when hovering the mouse over it */
+.simple-btn:hover {
+    background-color: #16a085;
+}
+        </style>
+        <table>
+            
+            <tbody>
+                <tr>
+                    <td data-i18n="room1_name">Single Room</td>
+                    <td data-i18n="room1_details">1 Single Bed, Shared Bathroom, Fan, Free Wi-Fi</td>
+                    <!--<td class="price">25,000 IQD</td>-->
+                </tr>
+                <tr>
+                    <td data-i18n="room2_name">Standard Double</td>
+                    <td data-i18n="room2_details">1 Double Bed, Private Bathroom, TV, Fan</td>
+                    <!--<td class="price">35,000 IQD</td>-->
+                </tr>
+                <tr>
+                    <td data-i18n="room3_name">Triple Room (Backpacker Special)</td>
+                    <td data-i18n="room3_details">3 Single Beds, Shared Bathroom, Lockers, Free Wi-Fi</td>
+                    <!--<td class="price">45,000 IQD</td>-->
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Staff Section -->
+    <section id="staff" class="staff-section">
+        <h2 data-i18n="staff_title">The Friendly Faces of Ararat</h2>
+        <p style="max-width: 600px; margin: -20px auto 40px auto; color: #7f8c8d;" data-i18n="staff_desc">We don't have a massive corporate team, but we do have local experts who are here 24/7 to make sure your stay is smooth and safe.</p>
+        
+        <div class="staff-grid">
+            <!-- Manager -->
+            <div class="staff-card">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="Hotel Manager">
+                <h3>Marcus Vance</h3>
+                <p data-i18n="role_mgr">General Manager</p>
+            </div>
+
+            <!-- Front Desk -->
+            <div class="staff-card">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Front Desk Receptionist">
+                <h3>Elena Rostova</h3>
+                <p data-i18n="role_desk">Front Desk & Guest Services</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact">
+        <p><strong data-i18n="footer_ready">Ready to save? Contact us directly to secure the lowest rate.</strong></p>
+        <p class="contact-info">
+            <span data-i18n="footer_phone">📞 Phone:</span> +000 (000) 000-0000 | 
+            <span data-i18n="footer_email">✉️ Email:</span> hotelararat@gmail.com
+        </p>
+        
+        <!-- Location Link Area -->
+        <p class="contact-info">
+            📍 <a href="https://maps.apple/p/e4GQkSM6nzyCaV" target="_blank" class="location-link" data-i18n="footer_maps">View Our Location on Google Maps</a>
+        </p>
+
+        <hr style="border: 0; border-top: 1px solid #4f5d73; margin: 20px 0;">
+        <p style="font-size: 0.8rem; color: #7f8c8d;">&copy; 2026 Hotel Ararat. <span data-i18n="footer_rights">All rights reserved.</span></p>
+    </footer>
+
+    <!-- JavaScript Translations Handler -->
+    <script>
+        const translations = {
+            en: {
+                dir: "ltr",
+                title: "Hotel Ararat | Budget Accommodation",
+                nav_offer: "What We Offer",
+                nav_rates: "Rooms & Rates",
+                nav_staff: "Our Staff",
+                nav_contact: "Contact",
+                hero_title: "No Frills. Just Savings.",
+                hero_desc: "At Hotel Ararat, we skip the expensive luxury to give you exactly what you need: a clean bed, hot water, and a safe place to sleep at an unbeatable price.",
+                hero_btn: "Book Your Bed Now",
+                promise1_title: "🧼 Sparkly Clean",
+                promise1_desc: "We might not have a spa, but our sheets are crisp, our floors are scrubbed, and hygiene is our top priority.",
+                promise2_title: "☕ Free Morning Coffee",
+                promise2_desc: "Start your day right. Freshly brewed black coffee is available in the lobby every morning from 6 AM to 10 AM.",
+                promise3_title: "🌐 Free Wi-Fi",
+                promise3_desc: "Stay connected. We provide high-speed internet access throughout the building entirely for free.",
+                rates_title: "Simple Rooms, Transparent Rates",
+                th_room: "Room Type",
+                th_amenities: "Amenities",
+                th_price: "Price / Night",
+                room1_name: "Single Room",
+                room1_details: "1 Single Bed, Shared Bathroom, Fan, Free Wi-Fi",
+                room2_name: "Standard Double",
+                room2_details: "1 Double Bed, Private Bathroom, TV, Fan",
+                room3_name: "Triple Room (Backpacker Special)",
+                room3_details: "3 Single Beds, Shared Bathroom, Lockers, Free Wi-Fi",
+                staff_title: "The Friendly Faces of Ararat",
+                staff_desc: "We don't have a massive corporate team, but we do have local experts who are here 24/7 to make sure your stay is smooth and safe.",
+                role_mgr: "General Manager",
+                role_desk: "Front Desk & Guest Services",
+                footer_ready: "Ready to save? Contact us directly to secure the lowest rate.",
+                footer_phone: "📞 Phone:",
+                footer_email: "✉️ Email:",
+                footer_maps: "View Our Location on Google Maps",
+                footer_rights: "All rights reserved."
+            },
+            ku: {
+                dir: "rtl",
+                title: "هوتێل ئارارات | ئاکۆمۆدێشنا گونجاو",
+                nav_offer: "خزمەتگوزاریێن مە",
+                nav_rates: "ژوور و نرخ",
+                nav_staff: "کارمەندێن مە",
+                nav_contact: "پەیوەندی",
+                hero_title: "بێ مەسرهەفێن زێدە. تنێ پاشکەوتکرن.",
+                hero_desc: "ل هوتێل ئارارات، ئەم خزمەتگوزاریێن لوکس یێن گران ل لایەکێ ددەین دا کو تشتی بدەینە تە یێ کو تو تەمام پێدڤی پێ هەی: نڤینەکا پاقژ، ئاڤا گەرم، و جهەکێ ب سلامەت بۆ نڤستنێ ب نرخەکێ بێ وێنە.",
+                hero_btn: "تلەفۆنێ بکە بۆ حجز کرنێ ",
+                promise1_title: "🧼 گەلەک پاقژ",
+                promise1_desc: "مەربەقا مە یا مەزن نینە، بەلێ سەرنڤینێن مە پاقژن، عەردێ مە یێ شیشتییە، و پاقژی کارێ مە یێ هەرە پێشینە.",
+                promise2_title: "☕ قەهوا سپێدێ ب خۆڕایی",
+                promise2_desc: "رۆژا خۆ ب دروستی دەستپێبکە. قەهوا ڕەش یا تازە هاتیە بەرهەڤکرن ل لۆبیێ هەر سپێدەهیا ژ دەمژمێر 6 تا 10 ئامادەیە.",
+                promise3_title: "🌐 وای فای ب خۆڕایی",
+                promise3_desc: "د پەیوەندیێدا بمینە. ئەم ئینتەرنێتەکا خێرا ل سەرانسەری ئاڤاهی ب تەمامی ب خۆڕایی دابین دکەین.",
+                rates_title: "ژوورێن سادە، نرخێن ڕوون",
+                th_room: "جۆرێ ژوورێ",
+                th_amenities: "خزمەتگوزاری",
+                th_price: "نرخ / شەڤ",
+                room1_name: "ژوورا تاک (ئێک کەسی)",
+                room1_details: "1 نڤینا تاک، حەمامەکا هەڤپشک، پانکە، وای فای ب خۆڕایی",
+                room2_name: "ژوورا دۆبڵ یا ستاندارد",
+                room2_details: "1 نڤینا دۆبڵ، حەماما تایبەت، تەلەفزیۆن، پانکە",
+                room3_name: "ژوورا سێ کەسی (تایبەت بۆ گەشتیاران)",
+                room3_details: "3 نڤینێن تاک، حەمامەکا هەڤپشک، دۆڵاب، وای فای ب خۆڕایی",
+                staff_title: "دەموچاوێن دەمبسکەنی یێن ئارارات",
+                staff_desc: "تیما مە یا کۆمپانیێن مەزن نینە، بەلێ شارەزایێن مە یێن خۆجهی یێن هەین کو 24 دەمژمێران ل ڤێرەنە دا کو پشتڕاست ببن کو مانەوا تە یا ب سلامەت و ئارامە.",
+                role_mgr: "ڕێڤەبەرێ گشتی",
+                role_desk: "پێشوازی و خزمەتگوزاریا مێهڤانان",
+                footer_ready: "ئامادەی بۆ پاشکەوتکرنێ؟ ڕاستەوخۆ پەیوەندیێ ب مە بکە بۆ دەستکەفتنا نزمترین نرخ.",
+                footer_phone: "📞 تەلەفۆن:",
+                footer_email: "✉️ ئیمێل:",
+                footer_maps: "جهێ مە ل سەر نەخشەیێ گوگڵ ببینە",
+                footer_rights: "همی ماف د پاراستینە."
+            },
+            ar: {
+                dir: "rtl",
+                title: "فندق أرارات | إقامة اقتصادية",
+                nav_offer: "ما نقدمه",
+                nav_rates: "الغرف والأسعار",
+                nav_staff: "موظفينا",
+                nav_contact: "اتصل بنا",
+                hero_title: "بدون تكاليف إضافية. توفير فقط.",
+                hero_desc: "في فندق أرارات، نتخطى الرفاهية المكلفة لنمنحك ما تحتاجه تمامًا: سرير نظيف، مياه ساخنة، ومكان آمن للنوم بسعر لا يقبل المنافسة.",
+                hero_btn: "احجز سريرك الآن",
+                promise1_title: "🧼 نظافة مثالية",
+                promise1_desc: "قد لا يكون لدينا منتجع صحي، ولكن أغطية الأسرة لدينا نظيفة تمامًا، وأرضياتنا مغسولة، والنظافة هي أولويتنا القصوى.",
+                promise2_title: "☕ قهوة صباحية مجانية",
+                promise2_desc: "ابدأ يومك بنشاط. تتوفر القهوة السوداء الطازجة في اللوبي كل صباح من الساعة 6 صباحًا حتى 10 صباحًا.",
+                promise3_title: "🌐 واي فاي مجاني",
+                promise3_desc: "ابق على اتصال. نحن نقدم خدمة الإنترنت عالي السرعة في جميع أنحاء المبنى مجانًا تمامًا.",
+                rates_title: "غرف بسيطة، أسعار شفافة",
+                th_room: "نوع الغرفة",
+                th_amenities: "المميزات",
+                th_price: "السعر / الليلة",
+                room1_name: "غرفة مفردة",
+                room1_details: "سرير مفرد، حمام مشترك، مروحة، واي فاي مجاني",
+                room2_name: "غرفة مزدوجة قياسية",
+                room2_details: "سرير مزدوج، حمام خاص، تلفزيون، مروحة",
+                room3_name: "غرفة ثلاثية (خاصة بالرحالة)",
+                room3_details: "3 أسرة مفردة، حمام مشترك، خزائن، واي فاي مجاني",
+                staff_title: "الوجوه الودودة في أرارات",
+                staff_desc: "ليس لدينا فريق شركات ضخم، ولكن لدينا خبراء محليون متواجدون هنا على مدار الساعة طوال أيام الأسبوع لضمان إقامة سلسة وآمنة.",
+                role_mgr: "المدير العام",
+                role_desk: "الاستقبال وخدمة الضيوف",
+                footer_ready: "هل أنت جاهز للتوفير؟ اتصل بنا مباشرة للحصول على أقل سعر.",
+                footer_phone: "📞 الهاتف:",
+                footer_email: "✉️ البريد الإلكتروني:",
+                footer_maps: "شاهد موقعنا على خرائط جوجل",
+                footer_rights: "جميع الحقوق محفوظة."
+            }
+        };
+
+        function changeLanguage(lang) {
+            // 1. Change global layout direction & language identifier
+            document.documentElement.lang = lang;
+            document.documentElement.dir = translations[lang].dir;
+
+            // 2. Loop and update text content for nodes containing [data-i18n]
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    // Update layout titles properly if target tag is a meta title
+                    if (element.tagName === 'TITLE') {
+                        document.title = translations[lang][key];
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            // 3. Keep highlighting selected language item visually
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Highlight current selection
+            const activeBtn = Array.from(buttons).find(btn => btn.getAttribute('onclick').includes(lang));
+            if(activeBtn) activeBtn.classList.add('active');
+
+            // 4. Cache language preference locally
+            localStorage.setItem('hotelAraratLang', lang);
+        }
+
+        // Initialize state configuration correctly upon window paint sequence
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('hotelAraratLang') || 'en';
+            changeLanguage(savedLang);
+        });
+    </script>
+</body>
+</html>
